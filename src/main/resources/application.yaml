@@ -10,3 +10,11 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: none   # aucune modification automatique du schéma hors profil tp
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true   # champ JSON inconnu (ex : role à l'inscription) -> 400
+
+app:
+  jwt:
+    secret-base64: ${JWT_SECRET_BASE64}
+    ttl-seconds: ${JWT_TTL_SECONDS:900}
