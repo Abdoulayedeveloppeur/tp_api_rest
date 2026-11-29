@@ -116,3 +116,17 @@ pas les colonnes devenues inutiles et ne corrige pas forcément les contraintes 
 (par exemple une contrainte `UNIQUE` ou `NOT NULL` ajoutée après coup).
 Ce réglage est activé **uniquement** dans le profil `tp` (`application-tp.yaml`).
 Partout ailleurs, `ddl-auto` vaut `none`.
+
+### 4.5 Compléments SQL
+
+Après inspection du schéma généré par Hibernate, deux contraintes manquaient.
+Le script `sql/complements-schema.sql` (reproductible, exécutable plusieurs fois) les ajoute :
+
+- un index unique sur `LOWER(email)` : l'email est unique sans tenir compte de la casse ;
+- une contrainte `CHECK (price > 0)` sur les produits.
+
+À lancer avec `tp_api` après le premier démarrage de l'application :
+
+```powershell
+psql -U tp_api -d tp_rest -h localhost -f sql/complements-schema.sql
+```
