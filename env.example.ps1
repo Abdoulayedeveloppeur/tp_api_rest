@@ -1,0 +1,6 @@
+$env:DB_URL                 = "jdbc:postgresql://localhost:5432/tp_rest"
+$env:DB_USERNAME            = "tp_api"
+$env:DB_PASSWORD            = "niang"
+$env:JWT_SECRET_BASE64      = "kHIFED8KoXLlJPBPGuAK6sRibsPQ+ZVr830I/MKpnp4="
+$env:JWT_TTL_SECONDS        = "900"
+$env:SPRING_PROFILES_ACTIVE = "tp"

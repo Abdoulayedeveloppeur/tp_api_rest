@@ -1,0 +1,15 @@
+# Profil "tp" : activé par SPRING_PROFILES_ACTIVE=tp
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update   # crée/complète les tables sans effacer les données
+    show-sql: true
+
+logging:
+  level:
+    sn.edu.isepat.dbe6.tp_api_rest: DEBUG
+
+app:
+  jwt:
+    secret-base64: ${JWT_SECRET_BASE64}
+    ttl-seconds: ${JWT_TTL_SECONDS:900}
