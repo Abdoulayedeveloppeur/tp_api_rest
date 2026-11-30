@@ -3,13 +3,11 @@ package sn.edu.isepat.dbe6.tp_api_rest.security;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
@@ -37,8 +35,12 @@ public class SecurityConfig {
                         // Tout le reste exige une authentification
                         .anyRequest().authenticated()
                 )
-                // Sans token valide : 401 (au lieu d'une redirection vers une page de login)
-                .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+                // Erreurs de sécurité renvoyées en JSON
+                .exceptionHandling(e -> {
+                    RestSecurityErrorHandler handler = new RestSecurityErrorHandler();
+                    e.authenticationEntryPoint(handler);   // 401 : token absent, invalide ou expiré
+                    e.accessDeniedHandler(handler);        // 403 : rôle insuffisant
+                })
                 .addFilterBefore(new JwtAuthenticationFilter(jwtService, userDetailsService),
                         UsernamePasswordAuthenticationFilter.class);
 
