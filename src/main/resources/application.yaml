@@ -18,3 +18,8 @@ app:
   jwt:
     secret-base64: ${JWT_SECRET_BASE64}
     ttl-seconds: ${JWT_TTL_SECONDS:900}
+
+springdoc:
+  swagger-ui:
+    tags-sorter: alpha            # groupes triés : 1, 2, 3
+    persist-authorization: true   # garde le token après un rechargement de la page
