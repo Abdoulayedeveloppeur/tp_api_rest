@@ -52,19 +52,19 @@ public class UserService {
 
     public UserResponse update(Long id, UserUpdateRequest request) {
         User user = getUser(id);   // 404 si absent : un PUT ne crée pas de ressource
-        String email = normaliserEmail(request.email());
+        String email = normaliserEmail(request.getEmail());
 
         if (userRepository.existsByEmailIgnoreCaseAndIdNot(email, id)) {
             throw new EmailAlreadyUsedException(email);
         }
 
-        user.setName(request.name().trim());
+        user.setName(request.getName().trim());
         user.setEmail(email);
-        user.setRole(request.role());
+        user.setRole(request.getRole());
 
-        // password absent (null) : on conserve le hachage existant
-        if (request.password() != null) {
-            user.setPasswordHash(passwordEncoder.encode(request.password().get()));
+        // password absent du JSON : on conserve le hachage existant
+        if (request.isPasswordProvided()) {
+            user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
         }
         return UserResponse.from(user);
     }
